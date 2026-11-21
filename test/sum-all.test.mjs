@@ -21,3 +21,7 @@ test('sumIterable consumes a one-shot generator in a single pass', () => {
   assert.equal(sumIterable(generator), 6);
   assert.equal(generator.next().done, true);
 });
+
+test('sumIterable throws TypeError when an element is not a number', () => {
+  assert.throws(() => sumIterable([1, '2']), TypeError);
+});
