@@ -11,3 +11,12 @@ test('sumAll returns zero with no arguments', () => {
 test('sumAll adds all arguments including negative numbers', () => {
   assert.equal(sums.sumAll(4, -9, 2), -3);
 });
+
+test('product returns one with no arguments', () => {
+  assert.equal(sums.product(), 1);
+});
+
+test('product multiplies all arguments including negative numbers', () => {
+  assert.equal(sums.product(4, -3, 2), -24);
+  assert.equal(sums.product(-4, -3, 2), 24);
+});
