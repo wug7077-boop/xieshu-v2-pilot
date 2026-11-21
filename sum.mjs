@@ -9,6 +9,9 @@ export function sumAll(...values) {
 export function sumIterable(values) {
   let total = 0;
   for (const value of values) {
+    if (typeof value !== 'number') {
+      throw new TypeError(`sumIterable 仅接受数字元素，收到: ${typeof value}`);
+    }
     total += value;
   }
   return total;
