@@ -56,6 +56,20 @@ test('sumIterable closes a one-shot generator when throwing on a non-number', ()
   assert.equal(generator.next().done, true);
 });
 
+test('sumIterable keeps a small value cancelled by large opposite-signed values in an array', () => {
+  assert.equal(sumIterable([1e16, 1, -1e16]), 1);
+});
+
+test('sumIterable keeps a small value cancelled by large opposite-signed values from a one-shot generator', () => {
+  function* numbers() {
+    yield 1e16;
+    yield 1;
+    yield -1e16;
+  }
+
+  assert.equal(sumIterable(numbers()), 1);
+});
+
 test('sumIterable rethrows the exact error object a generator throws after a number', () => {
   const boom = new Error('generator failed after the first yield');
 
