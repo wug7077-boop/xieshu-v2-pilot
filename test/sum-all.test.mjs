@@ -26,6 +26,12 @@ test('sumIterable throws TypeError when an element is not a number', () => {
   assert.throws(() => sumIterable([1, '2']), TypeError);
 });
 
+test('sumIterable throws TypeError on a sparse array hole between numbers', () => {
+  const sparse = [1, , 3];
+  assert.equal(1 in sparse, false, '索引 1 应为真实空槽，而非显式 undefined');
+  assert.throws(() => sumIterable(sparse), TypeError);
+});
+
 test('sumIterable closes a one-shot generator when throwing on a non-number', () => {
   const produced = [];
   let finallyRan = false;
