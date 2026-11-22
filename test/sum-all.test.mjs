@@ -49,3 +49,21 @@ test('sumIterable closes a one-shot generator when throwing on a non-number', ()
   assert.deepEqual(produced, [1, '2'], 'values after the non-number should not be read');
   assert.equal(generator.next().done, true);
 });
+
+test('sumIterable rethrows the exact error object a generator throws after a number', () => {
+  const boom = new Error('generator failed after the first yield');
+
+  function* throwing() {
+    yield 1;
+    throw boom;
+  }
+
+  let thrown = null;
+  try {
+    sumIterable(throwing());
+  } catch (error) {
+    thrown = error;
+  }
+
+  assert.strictEqual(thrown, boom, 'sumIterable 必须把生成器抛出的同一个错误对象原样抛给调用者');
+});
