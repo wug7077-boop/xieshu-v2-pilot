@@ -3,6 +3,10 @@ export function sum(a, b) {
 }
 
 export function sumAll(...values) {
+  // 全是数字时复用补偿求和，保住大数抵消中的小数；否则保持 JavaScript 加法的原有行为。
+  if (values.every((value) => typeof value === 'number')) {
+    return sumIterable(values);
+  }
   return values.reduce(sum, 0);
 }
 
