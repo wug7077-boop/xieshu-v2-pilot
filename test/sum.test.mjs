@@ -15,3 +15,7 @@ test('sumAll adds all arguments including negative numbers', () => {
 test('sumAll returns the value when given a single negative number', () => {
   assert.equal(sums.sumAll(-7), -7);
 });
+
+test('sumAll accepts zero alongside positive and negative inputs', () => {
+  assert.equal(sums.sumAll(0, 7, -3, 0), 4);
+});
