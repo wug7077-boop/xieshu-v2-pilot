@@ -106,3 +106,7 @@ test('sumIterable propagates NaN from the input', () => {
 test('sumAll keeps a small value cancelled by large opposite-signed values', () => {
   assert.equal(sumAll(1e16, 1, -1e16), 1);
 });
+
+test('sumAll keeps JavaScript addition for non-number arguments', () => {
+  assert.equal(sumAll(1, '2'), '12');
+});
