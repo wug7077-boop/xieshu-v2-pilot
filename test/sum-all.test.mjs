@@ -110,3 +110,18 @@ test('sumAll keeps a small value cancelled by large opposite-signed values', () 
 test('sumAll keeps JavaScript addition for non-number arguments', () => {
   assert.equal(sumAll(1, '2'), '12');
 });
+
+test('sumAll returns Infinity once a finite prefix is followed by Infinity', () => {
+  assert.equal(sumAll(1, 2, Infinity), Infinity);
+  assert.equal(sumAll(-1, -2, -Infinity), -Infinity);
+});
+
+test('sumAll returns NaN when positive and negative Infinity meet', () => {
+  assert.ok(Number.isNaN(sumAll(Infinity, -Infinity)), '正负无穷大相加应为 NaN');
+  assert.ok(Number.isNaN(sumAll(-Infinity, Infinity)), '负正无穷大相加应为 NaN');
+});
+
+test('sumAll propagates NaN from the input', () => {
+  assert.ok(Number.isNaN(sumAll(NaN)), '单个 NaN 输入应返回 NaN');
+  assert.ok(Number.isNaN(sumAll(1, NaN, 2)), '有限数与 NaN 混合应返回 NaN');
+});
