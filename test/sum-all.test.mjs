@@ -87,3 +87,18 @@ test('sumIterable rethrows the exact error object a generator throws after a num
 
   assert.strictEqual(thrown, boom, 'sumIterable 必须把生成器抛出的同一个错误对象原样抛给调用者');
 });
+
+test('sumIterable returns Infinity once a finite prefix is followed by Infinity', () => {
+  assert.equal(sumIterable([1, 2, Infinity]), Infinity);
+  assert.equal(sumIterable([-1, -2, -Infinity]), -Infinity);
+});
+
+test('sumIterable returns NaN when positive and negative Infinity meet', () => {
+  assert.equal(sumIterable([Infinity, -Infinity]), NaN);
+  assert.equal(sumIterable([-Infinity, Infinity]), NaN);
+});
+
+test('sumIterable propagates NaN from the input', () => {
+  assert.equal(sumIterable([NaN]), NaN);
+  assert.equal(sumIterable([1, NaN, 2]), NaN);
+});
