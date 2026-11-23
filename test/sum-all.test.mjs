@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sumIterable } from '../sum.mjs';
+import { sumAll, sumIterable } from '../sum.mjs';
 
 test('sumIterable returns zero for an empty sequence', () => {
   assert.equal(sumIterable([]), 0);
@@ -101,4 +101,8 @@ test('sumIterable returns NaN when positive and negative Infinity meet', () => {
 test('sumIterable propagates NaN from the input', () => {
   assert.equal(sumIterable([NaN]), NaN);
   assert.equal(sumIterable([1, NaN, 2]), NaN);
+});
+
+test('sumAll keeps a small value cancelled by large opposite-signed values', () => {
+  assert.equal(sumAll(1e16, 1, -1e16), 1);
 });
