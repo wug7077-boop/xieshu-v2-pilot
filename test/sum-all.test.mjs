@@ -103,6 +103,14 @@ test('sumIterable propagates NaN from the input', () => {
   assert.equal(sumIterable([1, NaN, 2]), NaN);
 });
 
+test('sumIterable returns Infinity when two finite values overflow positively', () => {
+  assert.equal(sumIterable([Number.MAX_VALUE, Number.MAX_VALUE]), Infinity);
+});
+
+test('sumIterable returns -Infinity when two finite values overflow negatively', () => {
+  assert.equal(sumIterable([-Number.MAX_VALUE, -Number.MAX_VALUE]), -Infinity);
+});
+
 test('sumAll keeps a small value cancelled by large opposite-signed values', () => {
   assert.equal(sumAll(1e16, 1, -1e16), 1);
 });
@@ -124,4 +132,12 @@ test('sumAll returns NaN when positive and negative Infinity meet', () => {
 test('sumAll propagates NaN from the input', () => {
   assert.ok(Number.isNaN(sumAll(NaN)), '单个 NaN 输入应返回 NaN');
   assert.ok(Number.isNaN(sumAll(1, NaN, 2)), '有限数与 NaN 混合应返回 NaN');
+});
+
+test('sumAll returns Infinity when two finite values overflow positively', () => {
+  assert.equal(sumAll(Number.MAX_VALUE, Number.MAX_VALUE), Infinity);
+});
+
+test('sumAll returns -Infinity when two finite values overflow negatively', () => {
+  assert.equal(sumAll(-Number.MAX_VALUE, -Number.MAX_VALUE), -Infinity);
 });
