@@ -8,6 +8,12 @@ test('sums exact binary fractions', () => {
   assert.equal(sums.sum(1.25, -0.5), 0.75);
 });
 
+test('sums two negative numbers', () => assert.equal(sums.sum(-2, -3), -5));
+
+test('sums two zeros', () => assert.equal(sums.sum(0, 0), 0));
+
+test('sums two decimal fractions', () => assert.equal(sums.sum(0.1, 0.2), 0.30000000000000004));
+
 test('sumAll returns zero with no arguments', () => {
   assert.equal(sums.sumAll(), 0);
 });
