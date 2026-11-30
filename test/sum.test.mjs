@@ -1,8 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import * as sums from '../sum.mjs';
 
 test('sums two numbers', () => assert.equal(sums.sum(2, 3), 5));
+
+test('rejects the isolated incompatible base for the delivery trial', () => {
+  assert.equal(existsSync(new URL('../.delivery-verification-trial-conflict', import.meta.url)), false);
+});
 
 test('sums exact binary fractions', () => {
   assert.equal(sums.sum(1.25, -0.5), 0.75);
