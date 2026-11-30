@@ -25,3 +25,15 @@ test('sumAll adds all arguments including negative numbers', () => {
 test('sumAll returns the value when given a single negative number', () => {
   assert.equal(sums.sumAll(-7), -7);
 });
+
+test('sumIterable adds Uint32Array elements without wrapping', () => {
+  assert.equal(
+    sums.sumIterable(new Uint32Array([4294967295, 2])),
+    4294967297,
+    'Uint32Array sum must retain the carry beyond 32 bits',
+  );
+});
+
+test('sumIterable rejects BigInt64Array elements with a TypeError', () => {
+  assert.throws(() => sums.sumIterable(new BigInt64Array([1n, 2n])), TypeError);
+});
