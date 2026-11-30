@@ -121,6 +121,12 @@ test('sumIterable and sumAll keep 1 after cancellation at two magnitudes', () =>
   assert.equal(sumAll(...values), 1);
 });
 
+test('sumIterable and sumAll keep -1 after cancellation at two magnitudes', () => {
+  const values = [-(2 ** 110), -(2 ** 55), -1, 2 ** 55, 2 ** 110];
+  assert.equal(sumIterable(new Float64Array(values)), -1);
+  assert.equal(sumAll(...values), -1);
+});
+
 test('sumAll keeps JavaScript addition for non-number arguments', () => {
   assert.equal(sumAll(1, '2'), '12');
 });
@@ -146,4 +152,10 @@ test('sumAll returns Infinity when two finite values overflow positively', () =>
 
 test('sumAll returns -Infinity when two finite values overflow negatively', () => {
   assert.equal(sumAll(-Number.MAX_VALUE, -Number.MAX_VALUE), -Infinity);
+});
+
+test('Pilot CI reports the temporary block 4 repair failure', () => {
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    throw new Error('XIESHU_BLOCK4_TARGET_REPAIR_FIXTURE');
+  }
 });
