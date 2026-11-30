@@ -10,6 +10,10 @@ test('sumIterable adds an array including negative numbers', () => {
   assert.equal(sumIterable([4, -9, 2]), -3);
 });
 
+test('sumIterable adds the values of a Set', () => {
+  assert.equal(sumIterable(new Set([-7, 0, 10])), 3);
+});
+
 test('sumIterable consumes a one-shot generator in a single pass', () => {
   function* numbers() {
     yield 1;
