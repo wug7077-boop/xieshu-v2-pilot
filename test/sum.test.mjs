@@ -4,6 +4,8 @@ import * as sums from '../sum.mjs';
 
 test('sums two numbers', () => assert.equal(sums.sum(2, 3), 5));
 
+test('adds zero to a negative number', () => assert.equal(sums.sum(-3, 0), -3));
+
 test('sums exact binary fractions', () => {
   assert.equal(sums.sum(1.25, -0.5), 0.75);
 });
