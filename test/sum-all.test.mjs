@@ -14,6 +14,10 @@ test('sumIterable adds the values of a Set', () => {
   assert.equal(sumIterable(new Set([-7, 0, 10])), 3);
 });
 
+test('sumIterable adds the values of a Map', () => {
+  assert.equal(sumIterable(new Map([['a', -4], ['b', 9]]).values()), 5);
+});
+
 test('sumIterable consumes a one-shot generator in a single pass', () => {
   function* numbers() {
     yield 1;
