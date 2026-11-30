@@ -10,10 +10,15 @@ export function sumAll(...values) {
   return values.reduce(sum, 0);
 }
 
+function roundingError(a, b, rounded) {
+  return Math.abs(a) >= Math.abs(b) ? (a - rounded) + b : (b - rounded) + a;
+}
+
 export function sumIterable(values) {
   let total = 0;
-  // Neumaier 补偿：把每一步的舍入误差累计到 compensation，最后一次性补回。
+  // Neumaier 补偿同时记录主和的舍入误差，以及累加这些误差时的舍入误差。
   let compensation = 0;
+  let compensationError = 0;
   for (const value of values) {
     if (typeof value !== 'number') {
       throw new TypeError(`sumIterable 仅接受数字元素，收到: ${typeof value}`);
@@ -21,13 +26,15 @@ export function sumIterable(values) {
     const next = total + value;
     // 非有限值（Infinity/NaN/溢出）不参与补偿，保持 JavaScript 加法的原有结果。
     if (Number.isFinite(next)) {
-      if (Math.abs(total) >= Math.abs(value)) {
-        compensation += (total - next) + value;
-      } else {
-        compensation += (value - next) + total;
+      const error = roundingError(total, value, next);
+      const nextCompensation = compensation + error;
+      if (Number.isFinite(nextCompensation)) {
+        compensationError += roundingError(compensation, error, nextCompensation);
       }
+      compensation = nextCompensation;
     }
     total = next;
   }
-  return total + compensation;
+  // 先合并主和与一阶补偿，再加回二阶补偿，保留抵消后的低位。
+  return (total + compensation) + compensationError;
 }

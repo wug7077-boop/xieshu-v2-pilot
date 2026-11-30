@@ -115,6 +115,12 @@ test('sumAll keeps a small value cancelled by large opposite-signed values', () 
   assert.equal(sumAll(1e16, 1, -1e16), 1);
 });
 
+test('sumIterable and sumAll keep 1 after cancellation at two magnitudes', () => {
+  const values = [2 ** 110, 2 ** 55, 1, -(2 ** 55), -(2 ** 110)];
+  assert.equal(sumIterable(new Float64Array(values)), 1);
+  assert.equal(sumAll(...values), 1);
+});
+
 test('sumAll keeps JavaScript addition for non-number arguments', () => {
   assert.equal(sumAll(1, '2'), '12');
 });
