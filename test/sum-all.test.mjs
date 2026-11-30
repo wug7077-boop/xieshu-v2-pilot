@@ -153,9 +153,3 @@ test('sumAll returns Infinity when two finite values overflow positively', () =>
 test('sumAll returns -Infinity when two finite values overflow negatively', () => {
   assert.equal(sumAll(-Number.MAX_VALUE, -Number.MAX_VALUE), -Infinity);
 });
-
-test('Pilot CI reports the temporary block 4 repair failure', () => {
-  if (process.env.GITHUB_ACTIONS === 'true') {
-    throw new Error('XIESHU_BLOCK4_TARGET_REPAIR_FIXTURE');
-  }
-});
