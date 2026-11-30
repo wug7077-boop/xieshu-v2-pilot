@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import * as sums from '../sum.mjs';
 
 test('sums two numbers', () => assert.equal(sums.sum(2, 3), 5));
@@ -38,4 +39,8 @@ test('sumIterable adds Uint32Array elements without wrapping', () => {
 
 test('sumIterable rejects BigInt64Array elements with a TypeError', () => {
   assert.throws(() => sums.sumIterable(new BigInt64Array([1n, 2n])), TypeError);
+});
+
+test('rejects the isolated incompatible base for the delivery trial v2', () => {
+  assert.equal(existsSync(new URL('../.delivery-verification-trial-conflict', import.meta.url)), false);
 });
