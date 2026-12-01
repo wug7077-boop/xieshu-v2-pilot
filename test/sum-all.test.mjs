@@ -161,3 +161,7 @@ test('sumAll returns Infinity when two finite values overflow positively', () =>
 test('sumAll returns -Infinity when two finite values overflow negatively', () => {
   assert.equal(sumAll(-Number.MAX_VALUE, -Number.MAX_VALUE), -Infinity);
 });
+
+test('sumIterable adds the values of an Int32Array', () => {
+  assert.equal(sumIterable(new Int32Array([12, -5, 8])), 15);
+});
