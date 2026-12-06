@@ -52,3 +52,14 @@ export function average(values) {
   // 空序列没有平均值，按契约返回 0。
   return count === 0 ? 0 : total / count;
 }
+
+export function clamp(value, min, max) {
+  // 闭区间截断：低于下界取 min，高于上界取 max，其余原样返回。
+  if (value < min) {
+    return min;
+  }
+  if (value > max) {
+    return max;
+  }
+  return value;
+}
