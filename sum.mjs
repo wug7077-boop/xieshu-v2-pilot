@@ -38,3 +38,17 @@ export function sumIterable(values) {
   // 先合并主和与一阶补偿，再加回二阶补偿，保留抵消后的低位。
   return (total + compensation) + compensationError;
 }
+
+export function average(values) {
+  let count = 0;
+  // 包装成生成器在同一次遍历里顺带计数，一次性可迭代（如生成器）也能正确平均。
+  function* counted() {
+    for (const value of values) {
+      count += 1;
+      yield value;
+    }
+  }
+  const total = sumIterable(counted());
+  // 空序列没有平均值，按契约返回 0。
+  return count === 0 ? 0 : total / count;
+}
