@@ -20,4 +20,14 @@ import { average } from './sum.mjs';
 console.log(average([1e16, 1, -1e16])); // 0.3333333333333333
 ```
 
+`clamp` 把数值限制在 `[min, max]` 闭区间内，参数不是数字或为 `NaN` 时抛出 `TypeError`，`min` 大于 `max` 时抛出 `RangeError`：
+
+```js
+import { clamp } from './sum.mjs';
+
+// 低于下界的值取下界，区间内的值原样返回
+console.log(clamp(-3, 1, 10)); // 1
+console.log(clamp(5, 1, 10)); // 5
+```
+
 项目资料落点见 [文档治理](docs/document-governance.md)。

@@ -54,6 +54,16 @@ export function average(values) {
 }
 
 export function clamp(value, min, max) {
+  // 任一参数不是数字或为 NaN 时按契约抛 TypeError，避免比较运算把坏值静默放行。
+  for (const [name, argument] of Object.entries({ value, min, max })) {
+    if (typeof argument !== 'number' || Number.isNaN(argument)) {
+      throw new TypeError(`clamp 仅接受数字参数，${name} 收到: ${Number.isNaN(argument) ? 'NaN' : typeof argument}`);
+    }
+  }
+  // 上下界写反按契约抛 RangeError，避免返回落在错误一侧的数字。
+  if (min > max) {
+    throw new RangeError(`clamp 的下界不能大于上界，收到 min: ${min}, max: ${max}`);
+  }
   // 闭区间截断：低于下界取 min，高于上界取 max，其余原样返回。
   if (value < min) {
     return min;
