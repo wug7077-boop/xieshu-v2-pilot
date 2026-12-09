@@ -177,3 +177,7 @@ test('sumIterable adds the values of an Int8Array', () => {
 test('sumIterable adds the values of a Uint8ClampedArray', () => {
   assert.equal(sumIterable(new Uint8ClampedArray([5, 10, 20])), 35);
 });
+
+test('sumIterable adds the values of a Uint16Array', () => {
+  assert.equal(sumIterable(new Uint16Array([3, 7, 15])), 25);
+});
