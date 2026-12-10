@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sumAll, sumIterable } from '../sum.mjs';
+import { average, clamp, sumAll, sumIterable } from '../sum.mjs';
 
 test('sumIterable returns zero for an empty sequence', () => {
   assert.equal(sumIterable([]), 0);
@@ -180,4 +180,21 @@ test('sumIterable adds the values of a Uint8ClampedArray', () => {
 
 test('sumIterable adds the values of a Uint16Array', () => {
   assert.equal(sumIterable(new Uint16Array([3, 7, 15])), 25);
+});
+
+test('average averages an Int16Array including positive and negative numbers and returns zero for an empty Float64Array', () => {
+  // 平均值复用补偿求和，结果以普通数字返回，不会被折回元素类型的位宽
+  assert.equal(average(new Int16Array([12, -5, 8])), 5);
+  // 空序列没有平均值，按契约返回 0
+  assert.equal(average(new Float64Array(0)), 0);
+});
+
+test('clamp keeps values when the bounds are equal and when a value equals a bound', () => {
+  // 上下界相等时闭区间只剩一个点，区间内外都截断到该点
+  assert.equal(clamp(5, 5, 5), 5);
+  assert.equal(clamp(3, 5, 5), 5);
+  assert.equal(clamp(7, 5, 5), 5);
+  // 边界值恰好等于 min / max 时原样返回
+  assert.equal(clamp(1, 1, 10), 1);
+  assert.equal(clamp(10, 1, 10), 10);
 });
