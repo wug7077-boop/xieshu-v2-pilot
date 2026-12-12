@@ -31,3 +31,4 @@ console.log(clamp(5, 1, 10)); // 5
 ```
 
 项目资料落点见 [文档治理](docs/document-governance.md)。
+测试覆盖见 `test/`，校验命令为 `node --test`。
