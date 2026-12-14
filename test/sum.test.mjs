@@ -37,3 +37,11 @@ test('sumIterable adds Uint32Array elements without wrapping', () => {
 test('sumIterable rejects BigInt64Array elements with a TypeError', () => {
   assert.throws(() => sums.sumIterable(new BigInt64Array([1n, 2n])), TypeError);
 });
+
+test('sumIterable rejects non-empty BigUint64Array elements with a TypeError', () => {
+  assert.throws(() => sums.sumIterable(new BigUint64Array([1n])), TypeError);
+});
+
+test('sumIterable adds exactly representable positive and negative Float32Array values', () => {
+  assert.equal(sums.sumIterable(new Float32Array([1.25, -0.5])), 0.75);
+});
