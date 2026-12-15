@@ -86,3 +86,19 @@ test('average averages Uint32Array elements without wrapping the sum', () => {
     'average must divide the sum retained beyond 32 bits by the element count',
   );
 });
+
+test('clamp truncates infinite values into the bounded range', () => {
+  // ±Infinity 是合法 number，闭区间截断把它拉回上下界，而不是抛错或原样放行。
+  assert.equal(sums.clamp(-Infinity, -10, 10), -10);
+  assert.equal(sums.clamp(Infinity, -10, 10), 10);
+});
+
+test('average averages Int32Array negative-minimum elements without wrapping the sum', () => {
+  // 首尾哨兵 100 与 200 留在子视图之外：两个 -2147483648 累加到 -2^32，已越过有符号 32 位下限，
+  // 和不能回绕成 0，平均值仍取 -2147483648。
+  assert.equal(
+    sums.average(new Int32Array([100, -2147483648, -2147483648, 200]).subarray(1, 3)),
+    -2147483648,
+    'average must keep the Int32Array sum beyond the signed 32-bit lower bound unwrapped',
+  );
+});
