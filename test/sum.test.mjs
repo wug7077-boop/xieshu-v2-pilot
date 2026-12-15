@@ -45,3 +45,8 @@ test('sumIterable rejects non-empty BigUint64Array elements with a TypeError', (
 test('sumIterable adds exactly representable positive and negative Float32Array values', () => {
   assert.equal(sums.sumIterable(new Float32Array([1.25, -0.5])), 0.75);
 });
+
+test('sumIterable adds only the elements within a TypedArray subarray view', () => {
+  // 首尾哨兵 1000 与 2000 留在子视图之外：子视图从非零起点开始，且不含末项。
+  assert.equal(sums.sumIterable(new Int16Array([1000, 7, -2, 2000]).subarray(1, 3)), 5);
+});
