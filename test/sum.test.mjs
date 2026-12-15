@@ -68,3 +68,21 @@ test('average returns zero for an empty Float64Array subarray view', () => {
     'average must return 0 for an empty view',
   );
 });
+
+test('average keeps a small value cancelled by large values in a Float64Array subarray view', () => {
+  // 首尾哨兵 99 与 77 留在子视图之外：朴素求和把 1e16 + 1 - 1e16 舍入成 0，平均会错成 0。
+  assert.equal(
+    sums.average(new Float64Array([99, 1e16, 1, -1e16, 77]).subarray(1, 4)),
+    1 / 3,
+    'average must keep the small value cancelled by large values visible through the view',
+  );
+});
+
+test('average averages Uint32Array elements without wrapping the sum', () => {
+  // 4294967295 + 1 超出 32 位无符号范围：和不能回绕成 0，平均值取 2^31。
+  assert.equal(
+    sums.average(new Uint32Array([4294967295, 1])),
+    2147483648,
+    'average must divide the sum retained beyond 32 bits by the element count',
+  );
+});
