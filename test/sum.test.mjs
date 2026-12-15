@@ -50,3 +50,21 @@ test('sumIterable adds only the elements within a TypedArray subarray view', () 
   // 首尾哨兵 1000 与 2000 留在子视图之外：子视图从非零起点开始，且不含末项。
   assert.equal(sums.sumIterable(new Int16Array([1000, 7, -2, 2000]).subarray(1, 3)), 5);
 });
+
+test('average averages only the elements within a Float64Array subarray view', () => {
+  // 首尾哨兵 100 与 200 留在子视图之外：非空视图的分母取视图内的实际元素数 2。
+  assert.equal(
+    sums.average(new Float64Array([100, 1.5, -0.5, 200]).subarray(1, 3)),
+    0.5,
+    'average must divide by the number of elements visible through the view',
+  );
+});
+
+test('average returns zero for an empty Float64Array subarray view', () => {
+  // 首尾哨兵 100 与 200 留在子视图之外：subarray(1, 1) 是空视图，按契约返回 0。
+  assert.equal(
+    sums.average(new Float64Array([100, 200]).subarray(1, 1)),
+    0,
+    'average must return 0 for an empty view',
+  );
+});
