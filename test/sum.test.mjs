@@ -102,3 +102,25 @@ test('average averages Int32Array negative-minimum elements without wrapping the
     'average must keep the Int32Array sum beyond the signed 32-bit lower bound unwrapped',
   );
 });
+
+test('average closes a one-shot generator when throwing on a non-number', () => {
+  const produced = [];
+  let finallyRuns = 0;
+
+  function* oneShot() {
+    try {
+      for (const value of [1, '2', 3]) {
+        produced.push(value);
+        yield value;
+      }
+    } finally {
+      finallyRuns += 1;
+    }
+  }
+
+  const generator = oneShot();
+  assert.throws(() => sums.average(generator), TypeError);
+  assert.deepEqual(produced, [1, '2'], 'average should stop at the non-number');
+  assert.equal(finallyRuns, 1, 'the generator finally block should run exactly once');
+  assert.equal(generator.next().done, true);
+});
