@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "orchestrator": "pilot-tests",
+  "needs": {},
+  "scopes": {
+    "architecture": "算术核心依赖边界",
+    "hygiene": "禁止独占测试",
+    "typecheck": "公开算术接口运行时契约",
+    "test": "全部算术与治理测试"
+  },
+  "manual": [],
+  "advisory": []
+}

@@ -4,13 +4,32 @@
   "traits": [],
   "tier": "observe",
   "entrypoints": [
-    "README.md"
+    "README.md",
+    "docs/gate-plan.json"
   ],
   "watchGlobs": [],
   "protectedPaths": [
     "docs/code-governance.json"
   ],
-  "orchestrators": [],
+  "orchestrators": [
+    {
+      "id": "pilot-tests",
+      "timings": [
+        "local-ci",
+        "pr-ci",
+        "merge-queue"
+      ],
+      "anchor": "scripts/run-gates.mjs",
+      "command": "node scripts/run-gates.mjs",
+      "gates": [
+        "architecture",
+        "hygiene",
+        "test",
+        "typecheck"
+      ],
+      "description": "一次运行全部 Node 测试，逐项提取三类治理断言"
+    }
+  ],
   "gates": [
     {
       "id": "architecture",
@@ -18,7 +37,8 @@
       "pillar": "architecture",
       "timings": [
         "local-ci",
-        "pr-ci"
+        "pr-ci",
+        "merge-queue"
       ],
       "kind": "template-slot",
       "custom": false,
@@ -33,7 +53,8 @@
       "timings": [
         "pre-commit",
         "local-ci",
-        "pr-ci"
+        "pr-ci",
+        "merge-queue"
       ],
       "kind": "template-slot",
       "custom": false,
@@ -62,7 +83,8 @@
       "pillar": "typecheck",
       "timings": [
         "local-ci",
-        "pr-ci"
+        "pr-ci",
+        "merge-queue"
       ],
       "kind": "template-slot",
       "custom": false,
@@ -82,10 +104,7 @@
         "merge-queue"
       ],
       "gates": [
-        "architecture",
-        "hygiene",
-        "test",
-        "typecheck"
+        "pilot-tests"
       ],
       "required": true
     }

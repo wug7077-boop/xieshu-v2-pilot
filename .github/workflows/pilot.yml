@@ -49,7 +49,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: node --test
+      - name: Run test suite and record individual checks
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+          BASE_SHA: ${{ steps.prepare.outputs.base || github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          XIESHU_GATE_REPORT: ${{ runner.temp }}/gate-report.json
+        run: node scripts/run-gates.mjs --ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-report-main-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gate-report.json
+          if-no-files-found: error
       - id: verify
         name: Record tested revision
         env:
