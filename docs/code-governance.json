@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "template": "generic-repo@1",
   "traits": [],
-  "tier": "observe",
+  "tier": "standard",
   "entrypoints": [
     "README.md",
     "docs/gate-plan.json"
