@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "template": "generic-repo@1",
+  "traits": [],
+  "tier": "observe",
+  "entrypoints": [
+    "README.md"
+  ],
+  "watchGlobs": [],
+  "protectedPaths": [
+    "docs/code-governance.json"
+  ],
+  "orchestrators": [],
+  "gates": [
+    {
+      "id": "architecture",
+      "slot": "architecture",
+      "pillar": "architecture",
+      "timings": [
+        "local-ci",
+        "pr-ci"
+      ],
+      "kind": "template-slot",
+      "custom": false,
+      "command": "node --test --test-name-pattern=依赖边界 test/governance.test.mjs",
+      "anchor": "test/governance.test.mjs",
+      "description": "依赖边界检查"
+    },
+    {
+      "id": "hygiene",
+      "slot": "hygiene",
+      "pillar": "lint",
+      "timings": [
+        "pre-commit",
+        "local-ci",
+        "pr-ci"
+      ],
+      "kind": "template-slot",
+      "custom": false,
+      "command": "node --test --test-name-pattern=测试卫生 test/governance.test.mjs",
+      "anchor": "test/governance.test.mjs",
+      "description": "测试卫生检查"
+    },
+    {
+      "id": "test",
+      "slot": "test",
+      "pillar": "test",
+      "timings": [
+        "local-ci",
+        "pr-ci",
+        "merge-queue"
+      ],
+      "kind": "template-slot",
+      "custom": false,
+      "command": "node --test",
+      "anchor": "test/sum.test.mjs",
+      "description": "执行全部算术与治理测试"
+    },
+    {
+      "id": "typecheck",
+      "slot": "typecheck",
+      "pillar": "typecheck",
+      "timings": [
+        "local-ci",
+        "pr-ci"
+      ],
+      "kind": "template-slot",
+      "custom": false,
+      "command": "node --test --test-name-pattern=接口契约 test/governance.test.mjs",
+      "anchor": "test/governance.test.mjs",
+      "description": "接口契约检查"
+    }
+  ],
+  "extraGates": [],
+  "ciBindings": [
+    {
+      "id": "pilot-candidate",
+      "workflow": ".github/workflows/pilot.yml",
+      "job": "candidate-test",
+      "timings": [
+        "pr-ci",
+        "merge-queue"
+      ],
+      "gates": [
+        "architecture",
+        "hygiene",
+        "test",
+        "typecheck"
+      ],
+      "required": true
+    }
+  ],
+  "waivers": []
+}
