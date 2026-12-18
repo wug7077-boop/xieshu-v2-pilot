@@ -124,3 +124,11 @@ test('average closes a one-shot generator when throwing on a non-number', () => 
   assert.equal(finallyRuns, 1, 'the generator finally block should run exactly once');
   assert.equal(generator.next().done, true);
 });
+
+test('average preserves the fractional mean of a Uint8ClampedArray subarray view', () => {
+  assert.equal(
+    sums.average(new Uint8ClampedArray([99, 1, 2, 77]).subarray(1, 3)),
+    1.5,
+    'average must use only the visible elements and preserve the fractional result',
+  );
+});
